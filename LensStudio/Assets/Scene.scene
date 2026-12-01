@@ -751,13 +751,14 @@
   Enabled: true
   ScriptAsset: !<reference> 3f742bf9-70ae-46d7-9c5a-8c35c778616a
   ScriptInputsDefault:
+    useUrl: true
     sceneIndex: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      useUrl: false
-      jsonUrl: "https://service.metason.net/saxr/samples/line/datareps.json"
+      useUrl: true
+      jsonUrl: "https://service.metason.net/saxr/samples/eco/datareps.json"
       jsonFile: !<reference.JsonAsset> 146d1c51-c368-4fdd-b2f3-b22100d86702
       sceneIndex: 0
   ScriptTypes:

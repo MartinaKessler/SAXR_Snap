@@ -2,7 +2,7 @@
 
 // @input Asset.ObjectPrefab textPrefab
 
-const FONT_SIZE_CONSTANT = 1.09 / 48; // font size 48 is equivalent to 1.09 cm height, see https://docs.lensstudio.com/api/lens-scripting/Text?target=camera-kit#size
+const CM_PER_FONT_SIZE_PT = 1.09 / 48; // font size 48 is equivalent to 1.09 cm height, see https://docs.lensstudio.com/api/lens-scripting/Text?target=camera-kit#size
 
 /**
  * Spawn a copy of the configured prefab
@@ -21,7 +21,7 @@ function spawnObject(options) {
     var textComponent = textObject.getComponent("Component.Text");
     textComponent.text = options.text;
     textComponent.textFill.color = options.color;
-    textComponent.size = fontScale / FONT_SIZE_CONSTANT;
+    textComponent.size = fontScale / CM_PER_FONT_SIZE_PT;
 
     return textObject;
 }
