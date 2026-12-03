@@ -5,6 +5,7 @@
 // @input Component.ScriptComponent remoteMediaLoader
 
 var planeTextures = { 
+    // needed for when global.config.useUrl = false
     // // iris
     // "xy.png":  requireAsset("../Datasets/iris/xy.png"),
     // "-xy.png": requireAsset("../Datasets/iris/-xy.png"),
@@ -53,15 +54,15 @@ var planeTextures = {
     // "lc.png":  requireAsset("../Datasets/energy/lc.png"),
 
     // eco
-    // "xy.png":  requireAsset("../Datasets/eco/xy.png"),
-    // "-xy.png": requireAsset("../Datasets/eco/-xy.png"),
-    // "xz.png":  requireAsset("../Datasets/eco/xz.png"),
-    // "zy.png":  requireAsset("../Datasets/eco/zy.png"),
-    // "-zy.png": requireAsset("../Datasets/eco/-zy.png"),
-    // "lc.png":  requireAsset("../Datasets/eco/lc.png"),
-    // "lc.png":  requireAsset("../Datasets/eco/CNflag.png"),
-    // "lc.png":  requireAsset("../Datasets/eco/EUflag.png"),
-    // "lc.png":  requireAsset("../Datasets/eco/USflag.png"),
+    "xy.png":      requireAsset("../Datasets/eco/xy.png"),
+    "-xy.png":     requireAsset("../Datasets/eco/-xy.png"),
+    "xz.png":      requireAsset("../Datasets/eco/xz.png"),
+    "zy.png":      requireAsset("../Datasets/eco/zy.png"),
+    "-zy.png":     requireAsset("../Datasets/eco/-zy.png"),
+    "lc.png":      requireAsset("../Datasets/eco/lc.png"),
+    "CNflag.png":  requireAsset("../Datasets/eco/CNflag.png"),
+    "EUflag.png":  requireAsset("../Datasets/eco/EUflag.png"),
+    "USflag.png":  requireAsset("../Datasets/eco/USflag.png"),
 
     // // ingredients
     // "lc.png": requireAsset("../Datasets/ingredients/lc.png"),
@@ -77,7 +78,7 @@ var planeTextures = {
     // "-zy.png": requireAsset("../Datasets/line/-zy.png"),
 
     // fruits
-    "xz+p.png": requireAsset("../Datasets/fruits/xz+p.png"),
+    // "xz+p.png": requireAsset("../Datasets/fruits/xz+p.png"),
 };
 
 // Rotation that maps the plane prefab (lying in XZ) onto each data plane type
@@ -118,16 +119,20 @@ function findPlaneRotation(type) {
  * @param   {string}           type                  plane type, e.g. "xy", "-zy", "lc="
  * @param   {Object}           options
  * @param   {vec3}             [options.position]    world position
+ * @param   {quat}             [options.rotation]    world rotation, e.g. quat.fromEulerAngles(x, y, z) in radians, only provided for type "image"
  * @param   {number|vec3}      [options.scale]       uniform scale (number) or per-axis scale (vec3)
  * @param   {vec4}             [options.color]       base color (r,g,b,a), the object gets its own cloned material
  * @param   {string}           [options.textureName] key into planeTextures, e.g. "xy.png", or the image URL if global.config.useUrl is set
  * @returns {SceneObject|null}                       the spawned plane, null if the type is unknown or the texture is loaded from a URL
  */
 function spawnPlaneOfType(type, options) {
-    var rotation = findPlaneRotation(type);
-    if (!rotation) {
-        print("Warning: unknown plane type: " + type);
-        return null;
+    var rotation = options.rotation;
+    if (type !== "image") {
+        rotation = findPlaneRotation(type);
+        if (!rotation) {
+            print("Warning: unknown plane type: " + type);
+            return null;
+        }
     }
     if (global.config.useUrl) {
         resolveTexture({

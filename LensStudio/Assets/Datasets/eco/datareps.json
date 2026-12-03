@@ -38,7 +38,7 @@
             "w": 0.15,
             "d": 0.1,
             "h": 0,
-            "asset": "$SERVER/run/vis/CNflag.png"
+            "asset": "CNflag.png"
         },
         {
             "type": "XY",

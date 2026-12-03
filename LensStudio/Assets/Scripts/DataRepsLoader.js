@@ -187,7 +187,20 @@ function spawnDataReps(data) {
 
                 var color = global.colorUtils.toColor(obj.color);
                 script.textSpawner.spawnObject({ position: position, rotation: rotation, scale: scale, color: color, text: obj.asset });
-                break;                
+                break;
+                
+            case "image":
+                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
+                var rotation = quat.fromEulerAngles(0, 0, 0);
+                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                if (obj.d === 0) {
+                    // upright for depth = 0, flat for height = 0
+                    // for flat images: swap d and h, because the plane in Lens Studio has extensions in width & height
+                    scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
+                    rotation = quat.fromEulerAngles(Math.PI/2, 0, 0);
+                }
+                script.planeSpawner.spawnPlaneOfType(type, { position: position, rotation: rotation, scale: scale, textureName: obj.asset });
+                break;
 
             case "xz":
                 var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));

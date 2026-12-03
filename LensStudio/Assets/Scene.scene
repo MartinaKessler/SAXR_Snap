@@ -758,8 +758,8 @@
   ScriptInputs:
     "":
       useUrl: true
-      jsonUrl: "https://service.metason.net/saxr/samples/eco/datareps.json"
-      jsonFile: !<reference.JsonAsset> 146d1c51-c368-4fdd-b2f3-b22100d86702
+      jsonUrl: "https://service.metason.net/saxr/samples/eco/datareps.json?"
+      jsonFile: !<reference.JsonAsset> f0dabd47-5a64-4987-b57d-b826806dcae7
       sceneIndex: 0
   ScriptTypes:
     "":
