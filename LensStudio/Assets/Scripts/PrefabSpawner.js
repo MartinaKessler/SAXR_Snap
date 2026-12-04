@@ -19,16 +19,17 @@ function spawnPrefab(prefab, options) {
     }
 
     // parent = null -> scene root
-    var obj = prefab.instantiate(null);
+    const obj = prefab.instantiate(null);
 
-    var t = obj.getTransform();
+    const t = obj.getTransform();
     if (options.position) {
         t.setWorldPosition(options.position);
     }
     if (options.scale !== undefined && options.scale !== null) {
-        var scaleVec = (typeof options.scale === "number")
-            ? new vec3(options.scale, options.scale, options.scale)
-            : options.scale;
+        const scaleVec =
+            typeof options.scale === "number"
+                ? new vec3(options.scale, options.scale, options.scale)
+                : options.scale;
         t.setWorldScale(scaleVec);
     }
     // rotation (radians at runtime!):
@@ -37,7 +38,10 @@ function spawnPrefab(prefab, options) {
     }
 
     if (options.color || options.texture) {
-        global.materialUtils.applyMaterialProperties(obj, { color: options.color, texture: options.texture });
+        global.materialUtils.applyMaterialProperties(obj, {
+            color: options.color,
+            texture: options.texture,
+        });
     }
 
     return obj;

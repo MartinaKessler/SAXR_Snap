@@ -34,7 +34,7 @@
 // Snapchat App: can't load a json file inside the Snapchat environment, use jsonFile (useURL = false)
 
 function getJsonUrl() {
-    var params = global.launchParams;
+    const params = global.launchParams;
     if (params && params.has("url")) {
         return params.getString("url");
     }
@@ -44,8 +44,8 @@ function getJsonUrl() {
 // return the base bath with "/"
 // e.g. for "https://service.metason.net/saxr/samples/iris/datareps.json" it returns "https://service.metason.net/saxr/samples/iris/"
 function getBasePath() {
-    var url = getJsonUrl();
-    var idx = url.lastIndexOf("/");
+    const url = getJsonUrl();
+    const idx = url.lastIndexOf("/");
     return url.substring(0, idx + 1);
 }
 

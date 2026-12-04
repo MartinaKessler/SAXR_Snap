@@ -17,16 +17,18 @@ function resolveUrl(url) {
 // Returns a DynamicResource for the URL, or undefined if remote loading is not possible in this runtime
 function loadResource(url) {
     // internetModule & remoteMediaModule is missing in Snapchat and in the Lens submission test runtime
-    if (!script.internetModule || typeof script.internetModule.makeResourceFromUrl !== "function" ||
-        !script.remoteMediaModule) {
+    if (
+        !script.internetModule ||
+        typeof script.internetModule.makeResourceFromUrl !== "function" ||
+        !script.remoteMediaModule
+    ) {
         print("RemoteMedia: remote loading not supported in this runtime, skipping " + url);
         return;
     }
-    var resource;
+    let resource;
     try {
         resource = script.internetModule.makeResourceFromUrl(url);
-    }
-    catch (e) {
+    } catch (e) {
         print("RemoteMedia: makeResourceFromUrl failed for " + url + ": " + e);
         return;
     }
@@ -42,9 +44,9 @@ function loadResource(url) {
  * @param {string}   options.textureName image URL
  */
 function loadTexture(onLoaded, options) {
-    var url = resolveUrl(options.textureName);
+    const url = resolveUrl(options.textureName);
 
-    var resource = loadResource(url);
+    const resource = loadResource(url);
     if (!resource || typeof script.remoteMediaModule.loadResourceAsImageTexture !== "function") {
         return;
     }
@@ -56,15 +58,21 @@ function loadTexture(onLoaded, options) {
                 try {
                     options.texture = texture;
                     onLoaded(options);
-                }
-                catch (e) {
-                    print("RemoteTexture: error in onLoaded callback for " + url + ": " + e + "\n" + e.stack);
+                } catch (e) {
+                    print(
+                        "RemoteTexture: error in onLoaded callback for " +
+                            url +
+                            ": " +
+                            e +
+                            "\n" +
+                            e.stack,
+                    );
                 }
             }
         },
         function (error) {
             print("RemoteTexture: failed to load " + url + ": " + error);
-        }
+        },
     );
 }
 
@@ -76,7 +84,7 @@ function loadTexture(onLoaded, options) {
  * @param {Function} [onLoaded] called with the parsed data (Object or Array)
  */
 function loadJson(url, onLoaded) {
-    var resource = loadResource(url);
+    const resource = loadResource(url);
     if (!resource || typeof script.remoteMediaModule.loadResourceAsString !== "function") {
         return;
     }
@@ -84,37 +92,26 @@ function loadJson(url, onLoaded) {
         resource,
         function (jsonString) {
             // print("RemoteJSON: loaded " + url);
-            var data;
+            let data;
             try {
                 data = JSON.parse(jsonString);
-            }
-            catch (e) {
+            } catch (e) {
                 print("RemoteJSON: invalid JSON from " + url + ": " + e);
                 return;
             }
             if (onLoaded) {
                 try {
                     onLoaded(data);
-                }
-                catch (e) {
+                } catch (e) {
+                    // prettier-ignore
                     print("RemoteJSON: error in onLoaded callback for " + url + ": " + e + "\n" + e.stack);
                 }
             }
         },
         function (error) {
             print("RemoteJSON: failed to load " + url + ": " + error);
-        }
+        },
     );
-}
-
-// prefer a "url" passed by the Camera Kit host app as launch data; fall back to the input
-// (launch params are not available in Lens Studio preview)
-function getTextureUrl() {
-    var params = global.launchParams;
-    if (params && params.has("url")) {
-        return params.getString("url");
-    }
-    return script.textureUrl;
 }
 
 script.loadTexture = loadTexture;

@@ -14,11 +14,11 @@ const CM_PER_FONT_SIZE_PT = 1.09 / 48; // font size 48 is equivalent to 1.09 cm 
  * @returns {SceneObject}                    the spawned instance
  */
 function spawnObject(options) {
-    var fontScale = options.scale;
+    const fontScale = options.scale;
     options.scale = new vec3(1.0, 1.0, 1.0); // set the scale as 1.0, then adjust the size through the font size
-    var textObject = global.prefabSpawner.spawnPrefab(script.textPrefab, options);
+    const textObject = global.prefabSpawner.spawnPrefab(script.textPrefab, options);
 
-    var textComponent = textObject.getComponent("Component.Text");
+    const textComponent = textObject.getComponent("Component.Text");
     textComponent.text = options.text;
     textComponent.textFill.color = options.color;
     textComponent.size = fontScale / CM_PER_FONT_SIZE_PT;

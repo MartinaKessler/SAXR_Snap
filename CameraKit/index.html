@@ -1,22 +1,30 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <title>SAXR: Situated Analytics in eXtended Reality </title>
-  </head>
-  <body>
-    <form id="json-form">
-      <input id="json-url" type="url" placeholder="Paste a link to a datareps.json" required
-        value="https://service.metason.net/saxr/samples/iris/datareps.json" />
-      <button type="submit">Load JSON</button>
-    </form>
-    <canvas id="canvas"></canvas>
-    <p></p>
-    <p1>This implementation requires motion & orientation tracking, which is only available on mobile devices. Tap the camera output to enable motion & orientation tracking.</p1>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+        <link rel="stylesheet" href="style.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <title>SAXR: Situated Analytics in eXtended Reality</title>
+    </head>
+    <body>
+        <form id="json-form">
+            <input
+                id="json-url"
+                type="url"
+                placeholder="Paste a link to a datareps.json"
+                required
+                value="https://service.metason.net/saxr/samples/iris/datareps.json"
+            />
+            <button type="submit">Load JSON</button>
+        </form>
+        <canvas id="canvas"></canvas>
+        <p></p>
+        <p1
+            >This implementation requires motion & orientation tracking, which is only available on
+            mobile devices. Tap the camera output to enable motion & orientation tracking.</p1
+        >
+        <script type="module" src="/src/main.ts"></script>
+    </body>
 </html>

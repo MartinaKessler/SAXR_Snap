@@ -7,9 +7,10 @@
  * @param {string[]}        names     names of the required inputs
  */
 function warnIfMissing(scriptObj, names) {
-    var sceneObject = scriptObj.getSceneObject().name;
-    for (var name of names) {
+    const sceneObject = scriptObj.getSceneObject().name;
+    for (const name of names) {
         if (isNull(scriptObj[name])) {
+            // prettier-ignore
             print("Warning: input '" + name + "' on '" + sceneObject + "' is not set in the inspector");
         }
     }

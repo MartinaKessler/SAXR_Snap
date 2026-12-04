@@ -1,0 +1,16 @@
+*.md
+
+# Generated or third-party files
+node_modules
+dist
+LensStudio/Cache/
+LensStudio/Workspaces/
+LensStudio/Support/
+
+# Files written by Lens Studio
+LensStudio/PluginsUserPreferences/
+LensStudio/.virtual-scene.json
+LensStudio/ls-live-instance.json
+
+# Files written by npm
+package-lock.json

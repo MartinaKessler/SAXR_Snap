@@ -1,7 +1,7 @@
 // Reusable material helpers, exposed as `global.materialUtils`
 // Place this on a SceneObject near the top of the scene hierarchy so it initializes before any script that calls it
 
-var transparentCount = 0;
+let transparentCount = 0;
 
 /**
  * Collect the RenderMeshVisuals of obj and all its children
@@ -10,11 +10,11 @@ var transparentCount = 0;
  * @returns {RenderMeshVisual[]}        the filled result array
  */
 function findRenderMeshVisuals(obj, result) {
-    var rmv = obj.getComponent("Component.RenderMeshVisual");
+    const rmv = obj.getComponent("Component.RenderMeshVisual");
     if (rmv) {
         result.push(rmv);
     }
-    for (var i = 0; i < obj.getChildrenCount(); i++) {
+    for (let i = 0; i < obj.getChildrenCount(); i++) {
         findRenderMeshVisuals(obj.getChild(i), result);
     }
     return result;
@@ -31,12 +31,12 @@ function findRenderMeshVisuals(obj, result) {
  * @returns {boolean}                         false if obj has no RenderMeshVisual with a material
  */
 function applyMaterialProperties(obj, options) {
-    var visuals = findRenderMeshVisuals(obj, []);
+    const visuals = findRenderMeshVisuals(obj, []);
     if (visuals.length === 0 || !visuals[0].mainMaterial) {
         return false;
     }
 
-    var mat = visuals[0].mainMaterial.clone();
+    const mat = visuals[0].mainMaterial.clone();
     if (options.color) {
         mat.mainPass.baseColor = options.color;
     }
@@ -44,7 +44,7 @@ function applyMaterialProperties(obj, options) {
         mat.mainPass.baseTex = options.texture;
     }
 
-    for (var i = 0; i < visuals.length; i++) {
+    for (let i = 0; i < visuals.length; i++) {
         visuals[i].clearMaterials();
         visuals[i].addMaterial(mat);
         if (options.color && options.color.a < 1) {

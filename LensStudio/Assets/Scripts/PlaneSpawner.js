@@ -4,7 +4,7 @@
 // @input Asset.ObjectPrefab        planePrefab
 // @input Component.ScriptComponent remoteMediaLoader
 
-var planeTextures = { 
+const planeTextures = {
     // needed for when global.config.useUrl = false
     // // iris
     // "xy.png":  requireAsset("../Datasets/iris/xy.png"),
@@ -54,15 +54,15 @@ var planeTextures = {
     // "lc.png":  requireAsset("../Datasets/energy/lc.png"),
 
     // eco
-    "xy.png":      requireAsset("../Datasets/eco/xy.png"),
-    "-xy.png":     requireAsset("../Datasets/eco/-xy.png"),
-    "xz.png":      requireAsset("../Datasets/eco/xz.png"),
-    "zy.png":      requireAsset("../Datasets/eco/zy.png"),
-    "-zy.png":     requireAsset("../Datasets/eco/-zy.png"),
-    "lc.png":      requireAsset("../Datasets/eco/lc.png"),
-    "CNflag.png":  requireAsset("../Datasets/eco/CNflag.png"),
-    "EUflag.png":  requireAsset("../Datasets/eco/EUflag.png"),
-    "USflag.png":  requireAsset("../Datasets/eco/USflag.png"),
+    "xy.png": requireAsset("../Datasets/eco/xy.png"),
+    "-xy.png": requireAsset("../Datasets/eco/-xy.png"),
+    "xz.png": requireAsset("../Datasets/eco/xz.png"),
+    "zy.png": requireAsset("../Datasets/eco/zy.png"),
+    "-zy.png": requireAsset("../Datasets/eco/-zy.png"),
+    "lc.png": requireAsset("../Datasets/eco/lc.png"),
+    "CNflag.png": requireAsset("../Datasets/eco/CNflag.png"),
+    "EUflag.png": requireAsset("../Datasets/eco/EUflag.png"),
+    "USflag.png": requireAsset("../Datasets/eco/USflag.png"),
 
     // // ingredients
     // "lc.png": requireAsset("../Datasets/ingredients/lc.png"),
@@ -83,21 +83,21 @@ var planeTextures = {
 
 // Rotation that maps the plane prefab (lying in XZ) onto each data plane type
 // Negative variants face the opposite direction (extra 180° around Y)
-var planeRotations = {
-    "xz":  quat.fromEulerAngles(0, 0, 0),
-    "xy":  quat.fromEulerAngles(Math.PI / 2, 0, 0),
+const planeRotations = {
+    "xz": quat.fromEulerAngles(0, 0, 0),
+    "xy": quat.fromEulerAngles(Math.PI / 2, 0, 0),
     "-xy": quat.fromEulerAngles(Math.PI / 2, Math.PI, 0),
-    "zy":  quat.fromEulerAngles(0, - Math.PI / 2, Math.PI / 2),
-    "-zy": quat.fromEulerAngles(0, Math.PI / 2, - Math.PI / 2),
+    "zy": quat.fromEulerAngles(0, -Math.PI / 2, Math.PI / 2),
+    "-zy": quat.fromEulerAngles(0, Math.PI / 2, -Math.PI / 2),
 };
 // TODO: add link to SAXR README
 // Legend panels (see README): l + c|m|s|g, then pose "=" flat, "|" upright or "!" upright billboarding
-var flatLegendPattern    = /^l[cmsg](=|$)/i;
-var uprightLegendPattern = /^l[cmsg][|!]/i;
+const flatLegendPattern = /^l[cmsg](=|$)/i;
+const uprightLegendPattern = /^l[cmsg][|!]/i;
 
 // Checked in order when the type has no exact entry in planeRotations
-var planeRotationPatterns = [
-    { pattern: flatLegendPattern,    rotation: quat.fromEulerAngles(0, 0, 0) },
+const planeRotationPatterns = [
+    { pattern: flatLegendPattern, rotation: quat.fromEulerAngles(0, 0, 0) },
     { pattern: uprightLegendPattern, rotation: quat.fromEulerAngles(Math.PI / 2, 0, 0) },
 ];
 
@@ -106,7 +106,7 @@ function findPlaneRotation(type) {
     if (type in planeRotations) {
         return planeRotations[type];
     }
-    for (var i = 0; i < planeRotationPatterns.length; i++) {
+    for (let i = 0; i < planeRotationPatterns.length; i++) {
         if (planeRotationPatterns[i].pattern.test(type)) {
             return planeRotationPatterns[i].rotation;
         }
@@ -126,7 +126,7 @@ function findPlaneRotation(type) {
  * @returns {SceneObject|null}                       the spawned plane, null if the type is unknown or the texture is loaded from a URL
  */
 function spawnPlaneOfType(type, options) {
-    var rotation = options.rotation;
+    let rotation = options.rotation;
     if (type !== "image") {
         rotation = findPlaneRotation(type);
         if (!rotation) {
@@ -136,16 +136,15 @@ function spawnPlaneOfType(type, options) {
     }
     if (global.config.useUrl) {
         resolveTexture({
-                position: options.position,
-                rotation: rotation,
-                scale: options.scale,
-                color: options.color,
-                textureName: options.textureName,
-            });
+            position: options.position,
+            rotation: rotation,
+            scale: options.scale,
+            color: options.color,
+            textureName: options.textureName,
+        });
         // the plane is spawned asynchronously once the texture has loaded
         return null;
-    }
-    else {
+    } else {
         return spawnPlane({
             position: options.position,
             rotation: rotation,
@@ -180,12 +179,11 @@ function spawnPlane(options) {
 // With global.config.useUrl the texture is downloaded instead and the plane is spawned once it has loaded
 function resolveTexture(options) {
     if (!options.textureName) return null;
-    
+
     if (global.config.useUrl) {
         script.remoteMediaLoader.loadTexture(spawnPlane, options);
-    }
-    else {
-        var texture = planeTextures[options.textureName];
+    } else {
+        const texture = planeTextures[options.textureName];
         // var texture = script.remoteMediaLoader.loadTexture(spawnPlane, options);
         if (!texture) {
             print("Warning: no texture found for asset name: " + options.textureName);

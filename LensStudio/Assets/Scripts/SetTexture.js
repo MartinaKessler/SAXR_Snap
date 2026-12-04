@@ -9,7 +9,9 @@ function setTexture(texture) {
         return;
     }
 
-    if (!global.materialUtils.applyMaterialProperties(script.getSceneObject(), { texture: texture })) {
+    if (
+        !global.materialUtils.applyMaterialProperties(script.getSceneObject(), { texture: texture })
+    ) {
         print("SetTexture: no RenderMeshVisual with a material on " + script.getSceneObject().name);
     }
 }

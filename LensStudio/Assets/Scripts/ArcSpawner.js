@@ -6,7 +6,7 @@
 
 const ARC_SEGMENT_ANGLE = 5; // max angle (degrees) of one segment, the curve is drawn as flat planes, each covering at most this angle
 
-var vertexCount = 0;
+let vertexCount = 0;
 
 // point on the circle with radius r at angle a (radians) and height y
 function point(r, a, y) {
@@ -21,14 +21,14 @@ function radial(alpha) {
 // add a quad a,b,c,d (counter-clockwise seen from the side the normals point to)
 // normals holds one normal per corner
 function addQuad(builder, corners, normals) {
-    var vertices = [];
-    for (var i = 0; i < 4; i++) {
-        var c = corners[i];
-        var n = normals[i];
+    const vertices = [];
+    for (let i = 0; i < 4; i++) {
+        const c = corners[i];
+        const n = normals[i];
         vertices.push(c.x, c.y, c.z, n.x, n.y, n.z);
     }
     builder.appendVerticesInterleaved(vertices);
-    var k = vertexCount;
+    const k = vertexCount;
 
     // front
     // 0 ────── 3
@@ -55,51 +55,51 @@ function addQuad(builder, corners, normals) {
  * @returns {SceneObject}                     the spawned arc
  */
 function spawnArc(options) {
-    var builder = new MeshBuilder([
+    const builder = new MeshBuilder([
         { name: "position", components: 3 },
         { name: "normal", components: 3, normalized: true },
     ]);
     builder.topology = MeshTopology.Triangles;
     builder.indexType = MeshIndexType.UInt16;
 
-    var outerRadius = options.outerRadius;
-    var innerRadius = options.innerRadius;
-    var halfHeight = options.height / 2;
-    var startAngle = options.startAngle * Math.PI / 180;
-    var sweepAngle = options.sweepAngle * Math.PI / 180;
-    var numSegments = Math.max(1, Math.ceil(Math.abs(options.sweepAngle) / ARC_SEGMENT_ANGLE));
+    const outerRadius = options.outerRadius;
+    const innerRadius = options.innerRadius;
+    const halfHeight = options.height / 2;
+    const startAngle = (options.startAngle * Math.PI) / 180;
+    const sweepAngle = (options.sweepAngle * Math.PI) / 180;
+    const numSegments = Math.max(1, Math.ceil(Math.abs(options.sweepAngle) / ARC_SEGMENT_ANGLE));
 
     vertexCount = 0;
 
-    var up = new vec3(0, 1, 0);
-    var down = new vec3(0, -1, 0);
+    const up = new vec3(0, 1, 0);
+    const down = new vec3(0, -1, 0);
 
     // one quad per face and segment for top, bottom, inner and outer wall
-    for (var i = 0; i < numSegments; i++) {
-        var a0 = startAngle + sweepAngle * i / numSegments;
-        var a1 = startAngle + sweepAngle * (i + 1) / numSegments;
+    for (let i = 0; i < numSegments; i++) {
+        const a0 = startAngle + (sweepAngle * i) / numSegments;
+        const a1 = startAngle + (sweepAngle * (i + 1)) / numSegments;
 
         // naming convention:
         // i = inner, o = outer
         // T = top, B = bottom
         // seen from above
         // oT1 ────────── oT0
-        // ╲             ╱ 
+        // ╲             ╱
         //  ╲           ╱
         //  iT1 ────── iT0
         //
         //        ● center
-        var iT0 = point(innerRadius, a0, halfHeight);
-        var oT0 = point(outerRadius, a0, halfHeight);
-        var iT1 = point(innerRadius, a1, halfHeight);
-        var oT1 = point(outerRadius, a1, halfHeight);
-        var iB0 = point(innerRadius, a0, -halfHeight);
-        var oB0 = point(outerRadius, a0, -halfHeight);
-        var iB1 = point(innerRadius, a1, -halfHeight);
-        var oB1 = point(outerRadius, a1, -halfHeight);
+        const iT0 = point(innerRadius, a0, halfHeight);
+        const oT0 = point(outerRadius, a0, halfHeight);
+        const iT1 = point(innerRadius, a1, halfHeight);
+        const oT1 = point(outerRadius, a1, halfHeight);
+        const iB0 = point(innerRadius, a0, -halfHeight);
+        const oB0 = point(outerRadius, a0, -halfHeight);
+        const iB1 = point(innerRadius, a1, -halfHeight);
+        const oB1 = point(outerRadius, a1, -halfHeight);
 
-        var n0 = radial(a0);
-        var n1 = radial(a1);
+        const n0 = radial(a0);
+        const n1 = radial(a1);
 
         // top wall
         addQuad(builder, [iT0, oT0, oT1, iT1], [up, up, up, up]);
@@ -109,21 +109,21 @@ function spawnArc(options) {
         addQuad(builder, [oB0, oB1, oT1, oT0], [n0, n1, n1, n0]);
         // inner wall
         if (innerRadius > 1e-6) {
-            var m0 = n0.uniformScale(-1);
-            var m1 = n1.uniformScale(-1);
+            const m0 = n0.uniformScale(-1);
+            const m1 = n1.uniformScale(-1);
             addQuad(builder, [iB1, iB0, iT0, iT1], [m1, m0, m0, m1]);
         }
 
-        if (i === 0){
+        if (i === 0) {
             // vertical wall at the start of the arc segment
-            var nStart = new vec3(-n0.z, 0, n0.x); // rotate n0 by 90 degrees clockwise seen from above
-            addQuad(builder, [oT0, iT0, iB0, oB0], [nStart, nStart, nStart, nStart]); 
+            const nStart = new vec3(-n0.z, 0, n0.x); // rotate n0 by 90 degrees clockwise seen from above
+            addQuad(builder, [oT0, iT0, iB0, oB0], [nStart, nStart, nStart, nStart]);
         }
 
-        if (i === numSegments - 1){
+        if (i === numSegments - 1) {
             // vertical wall at the end of the arc segment
-            var nEnd = new vec3(n1.z, 0, -n1.x); // rotate n1 by 90 degrees counter-clockwise seen from above
-            addQuad(builder, [iT1, oT1, oB1, iB1], [nEnd, nEnd, nEnd, nEnd]); 
+            const nEnd = new vec3(n1.z, 0, -n1.x); // rotate n1 by 90 degrees counter-clockwise seen from above
+            addQuad(builder, [iT1, oT1, oB1, iB1], [nEnd, nEnd, nEnd, nEnd]);
         }
     }
 
@@ -131,9 +131,9 @@ function spawnArc(options) {
 
     // vertices are in local space -> object is moved to the arc position
     // y is the center of the arc height
-    var obj = global.scene.createSceneObject("Arc");
+    const obj = global.scene.createSceneObject("Arc");
     obj.getTransform().setWorldPosition(options.position);
-    var rmv = obj.createComponent("Component.RenderMeshVisual");
+    const rmv = obj.createComponent("Component.RenderMeshVisual");
     rmv.mesh = builder.getMesh();
     rmv.mainMaterial = script.material;
     // clones the material and handles the render order of transparent arcs
