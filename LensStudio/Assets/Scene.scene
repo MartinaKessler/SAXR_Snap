@@ -758,7 +758,7 @@
   ScriptInputs:
     "":
       useUrl: true
-      jsonUrl: "https://service.metason.net/saxr/samples/iris/datareps.json?"
+      jsonUrl: "https://service.metason.net/saxr/samples/fruits/datareps.json?"
       jsonFile: !<reference.JsonAsset> 1505605f-9e1f-4162-be8a-fbaf0319dd3f
       sceneIndex: 0
   ScriptTypes:
