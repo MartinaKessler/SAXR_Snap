@@ -35,12 +35,12 @@ function toWorldScale(value) {
  * @returns {Object}     keys and values as strings, empty object if str is empty
  */
 function parseKeyValuePairs(str) {
-    var dict = {};
+    const dict = {};
     if (!str) {
         return dict;
     }
-    for (var keyValuePair of str.split(";")) {
-        var idx = keyValuePair.indexOf(":");
+    for (const keyValuePair of str.split(";")) {
+        const idx = keyValuePair.indexOf(":");
         if (idx >= 0) {
             dict[keyValuePair.substring(0, idx).trim()] = keyValuePair.substring(idx + 1).trim();
         }
@@ -54,9 +54,13 @@ function parseKeyValuePairs(str) {
  */
 function spawnDataReps(data) {
     // TODO: generalize code for array with several elements (stage & scenes)
-    for (var obj of data[global.config.sceneIndex]) {
+    for (const obj of data[global.config.sceneIndex]) {
         // TODO: implement upper case stage elements separately
-        var type = obj.type.toLowerCase();
+        const type = obj.type.toLowerCase();
+        const position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
+        const color = obj.color ? global.colorUtils.toColor(obj.color) : undefined;
+        let scale;
+        let rotation = null;
 
         switch (type) {
             case "sphere":
@@ -64,32 +68,23 @@ function spawnDataReps(data) {
                     print("Warning: sphere width, depth and height are not equal, using width");
                 }
 
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(obj.w);
-                var color = global.colorUtils.toColor(obj.color);
+                scale = toWorldScale(obj.w);
                 script.sphereSpawner.spawnObject({ position: position, scale: scale, color: color });
                 break;
 
             case "box":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
-                var color = global.colorUtils.toColor(obj.color);
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.boxSpawner.spawnObject({ position: position, scale: scale, color: color });
                 break;
 
             case "cylinder":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
-                var color = global.colorUtils.toColor(obj.color);
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.cylinderSpawner.spawnObject({ position: position, scale: scale, color: color });
                 break;
 
             case "pyramid":
             case "pyramid_down":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
-                var color = global.colorUtils.toColor(obj.color);
-                var rotation = null;
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 if (type === "pyramid_down") {
                     rotation = quat.fromEulerAngles(Math.PI, 0, 0);
                 }
@@ -97,18 +92,13 @@ function spawnDataReps(data) {
                 break;
 
             case "octahedron":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
-                var color = global.colorUtils.toColor(obj.color);
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.octahedronSpawner.spawnObject({ position: position, scale: scale, color: color });
                 break;
 
             case "plus":
             case "cross":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
-                var color = global.colorUtils.toColor(obj.color);
-                var rotation = null;
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 if (type === "cross") {
                     rotation = quat.fromEulerAngles(0, 0, Math.PI / 4);
                 }
@@ -116,42 +106,37 @@ function spawnDataReps(data) {
                 break;
 
             case "line":
-                var midPoint = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var color = global.colorUtils.toColor(obj.color);
-                var direction = toWorldScale(new vec3(obj.w, obj.h, obj.d));
-                var length = direction.length;
-                var scale = new vec3(LINE_WIDTH, length, LINE_WIDTH);
-                var rotation = null;
+                const direction = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                const length = direction.length;
+                scale = new vec3(LINE_WIDTH, length, LINE_WIDTH);
                 if (length > 1e-6) {
                     rotation = quat.rotationFromTo(new vec3(0, 1, 0), direction.normalize());
                 }
-                script.boxSpawner.spawnObject({ position: midPoint, rotation: rotation, scale: scale, color: color });
+                script.boxSpawner.spawnObject({ position: position, rotation: rotation, scale: scale, color: color });
                 break;
 
             case "area":
-                var midPoint = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var upperRight = midPoint.add(toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(0.5)));
-                var upperLeft = midPoint.add(toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(-0.5)));
+                const upperRight = position.add(toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(0.5)));
+                const upperLeft = position.add(toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(-0.5)));
                 // TODO: add y offset of xz plane, or check if offset is always at 0
-                var lowerLeft = new vec3(upperLeft.x, 0, upperLeft.z);
-                var lowerRight = new vec3(upperRight.x, 0, upperRight.z);
-                var color = global.colorUtils.toColor(obj.color);
+                const lowerLeft = new vec3(upperLeft.x, 0, upperLeft.z);
+                const lowerRight = new vec3(upperRight.x, 0, upperRight.z);
                 script.quadSpawner.spawnQuad({ corners: [upperLeft, upperRight, lowerRight, lowerLeft], color: color });
                 break;
 
             case "arc":
-                var kvs = parseKeyValuePairs(obj.asset);
-                var ratio = parseFloat(kvs.ratio);
+                const kvs = parseKeyValuePairs(obj.asset);
+                const ratio = parseFloat(kvs.ratio);
                 if (isNaN(ratio)) {
                     print("Warning: arc ratio missing or invalid, skipping arc");
                     break;
                 }
-                var startAngle = parseFloat(kvs.start);
+                const startAngle = parseFloat(kvs.start);
                 if (isNaN(startAngle)) {
                     print("Warning: arc start angle missing or invalid, skipping arc");
                     break;
                 }
-                var sweepAngle = parseFloat(kvs.angle);
+                const sweepAngle = parseFloat(kvs.angle);
                 if (isNaN(sweepAngle) || sweepAngle === 0) {
                     print("Warning: arc start angle missing or invalid, skipping arc");
                     break;
@@ -160,9 +145,7 @@ function spawnDataReps(data) {
                     print("Warning: arc width and depth are not equal, using width");
                 }
 
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var outerRadius = toWorldScale(obj.w / 2);
-                var color = global.colorUtils.toColor(obj.color);
+                const outerRadius = toWorldScale(obj.w / 2);
                 script.arcSpawner.spawnArc({
                     position: position,
                     outerRadius: outerRadius,
@@ -175,24 +158,21 @@ function spawnDataReps(data) {
                 break;
 
             case "text":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(obj.h);
+                scale = toWorldScale(obj.h);
                 
-                var rotation = null;
                 if (obj.h === 0) {
                     // flat for height = 0, upright for depth = 0
                     rotation = quat.fromEulerAngles(-Math.PI/2, 0, 0);
                     scale = toWorldScale(obj.d);
                 }
 
-                var color = global.colorUtils.toColor(obj.color);
+                
                 script.textSpawner.spawnObject({ position: position, rotation: rotation, scale: scale, color: color, text: obj.asset });
                 break;
                 
             case "image":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var rotation = quat.fromEulerAngles(0, 0, 0);
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                rotation = quat.fromEulerAngles(0, 0, 0);
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 if (obj.d === 0) {
                     // upright for depth = 0, flat for height = 0
                     // for flat images: swap d and h, because the plane in Lens Studio has extensions in width & height
@@ -203,8 +183,7 @@ function spawnDataReps(data) {
                 break;
 
             case "xz":
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.planeSpawner.spawnPlaneOfType(type, { position: position, scale: scale, textureName: obj.asset });
                 break;
 
@@ -213,25 +192,24 @@ function spawnDataReps(data) {
             case "zy":
             case "-zy":
                 // plane origin is at the lower edge -> shift up by half the height
-                var position = toWorldScale(new vec3(obj.x, obj.y + 0.5 * obj.h, obj.z));
+                position.y += 0.5 * toWorldScale(obj.h);
 
                 // swap d and h, because the plane in Lens Studio has extensions in width & height
-                var scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
+                scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
                 script.planeSpawner.spawnPlaneOfType(type, { position: position, scale: scale, textureName: obj.asset });
                 break;
         
         default:
             if (script.planeSpawner.flatLegendPattern.test(type)) {
-                var position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
-                var scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.planeSpawner.spawnPlaneOfType(type, { position: position, scale: scale, textureName: obj.asset });
             }
             else if (script.planeSpawner.uprightLegendPattern.test(type)) {
-                // plane origin is at the lower edge -> shift up by half the height
                 // TODO: document this in the repository
-                var position = toWorldScale(new vec3(obj.x, obj.y + 0.5 * obj.h, obj.z));
+                // plane origin is at the lower edge -> shift up by half the height
+                position.y += 0.5 * toWorldScale(obj.h);
                 // swap d and h, because the plane in Lens Studio has extensions in width & height
-                var scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
+                scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
                 script.planeSpawner.spawnPlaneOfType(type, { position: position, scale: scale, textureName: obj.asset });
             }
             else {
@@ -248,8 +226,8 @@ function onStart() {
         script.remoteMediaLoader.loadJson(global.config.jsonUrl, spawnDataReps);
     }
     else {
-        var jsonString = global.config.jsonFile.getString();
-        var data = JSON.parse(jsonString);
+        const jsonString = global.config.jsonFile.getString();
+        const data = JSON.parse(jsonString);
         spawnDataReps(data);
     }
 

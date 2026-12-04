@@ -21,3 +21,6 @@ All the scripts are in the folder [Assets/](Assets/).
 Follow this [guide](https://developers.snap.com/lens-studio/publishing/submitting/submitting-your-lens)
 
 save as a draft
+
+## AI use
+This library was developed with the help of Claude Code, which was used for software architecture design, feature implementation and debugging. Parts of the code were written by hand. All AI-generated code was reviewed and adapted by a human for readability and consistency before being committed. Nothing was committed without human review.

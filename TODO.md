@@ -5,6 +5,7 @@
 - improve main.ts code, make it robust for different browsers and production setup
 - change var to let & const
 - find out how to clear the cache, e.g. https://service.metason.net/saxr/samples/eco/datareps.json and https://service.metason.net/saxr/samples/fruits/datareps.json serve old versions of the file, appending e.g. ?nocache=123 to the URL serves the new file
+- adapt the test scene to include all types, add arc, image, etc.
 
 ## Documentation
 - explain set up of how to upload a lens to developer portal

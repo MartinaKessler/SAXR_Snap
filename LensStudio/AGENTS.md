@@ -148,7 +148,7 @@ Align type, name and `=` of consecutive `@input` lines:
 Align the values of object literals that act as tables (e.g. `namedColors`, `planeRotations`):
 
 ```js
-var planeRotations = {
+const planeRotations = {
     "xz":  quat.fromEulerAngles(0, 0, 0),
     "-xy": quat.fromEulerAngles(Math.PI / 2, Math.PI, 0),
 };
