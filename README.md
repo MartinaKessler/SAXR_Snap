@@ -11,24 +11,24 @@ To learn how the website works and which sample files are available, see the [Ca
 
 ## Project Structure
 
-- [LensStudio](LensStudio/): Lens Studio project of the SAXR Lens that visualizes the SAXR data in AR
+- [LensStudio](LensStudio/): Lens Studio project of the SAXR Lens that visualizes the data in AR
 - [CameraKit](CameraKit/): browser-based AR application that runs the SAXR Lens using Camera Kit
 
 ## Workflow
 
 1. Develop and test the Lens in Lens Studio, see [Local Development](LensStudio/README.md#local-development)
 2. Publish the Lens to the Developer Portal, see [Testing with Camera Kit](LensStudio/README.md#testing-with-camera-kit)
-3. Set up the Camera Kit app with the API token and the Lens IDs, see [Developer Portal Setup](CameraKit/README.md#developer-portal-setup)
+3. Set up the Camera Kit app, see [Developer Portal Setup](CameraKit/README.md#developer-portal-setup)
 4. Run the Camera Kit app locally or deploy it, see [Local Development](CameraKit/README.md#local-development) and [Deployment](CameraKit/README.md#deployment)
 
 ## Linting & Formatting
 
 The repository uses:
 
-- [ESLint](https://eslint.org/) for linting (configured in [eslint.config.mjs](eslint.config.mjs))
-- [Prettier](https://prettier.io/) for formatting (configured in [.prettierrc](.prettierrc))
+- [ESLint](https://eslint.org/) for linting, configured in [eslint.config.mjs](eslint.config.mjs)
+- [Prettier](https://prettier.io/) for formatting, configured in [.prettierrc](.prettierrc)
 
-Both run automatically before every commit through a git hook set up with [husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/lint-staged/lint-staged): when you commit, ESLint with `--fix` and Prettier are run on the staged files only, and the commit is blocked if ESLint finds errors it cannot fix automatically.
+Both run automatically before every commit through a git hook set up with [husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/lint-staged/lint-staged): ESLint with `--fix` and Prettier are run on the staged files only, and the commit is blocked if ESLint finds errors it cannot fix automatically.
 
 ### Set Up
 

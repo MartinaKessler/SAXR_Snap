@@ -38,11 +38,11 @@ The scene consists of three top-level objects:
 Lens Studio runs scripts in the order of the Scene Hierarchy, from top to bottom. The SAXR objects are therefore ordered so that helper scripts initialize before the scripts that use them:
 
 1. **Utils**: helper scripts (`ColorUtils`, `MaterialUtils`, `InputUtils`), exposed as global objects
-2. **Config**: project-wide settings in the Inspector, such as whether the `datareps.json` is loaded from a URL or from a local file in the project
+2. **Config**: project-wide settings, such as whether the `datareps.json` is loaded from a URL or from a local file in the project
 3. **RemoteMediaLoader**: downloader for JSON files and images from a URL
 4. **DataRepsLoader**: loader for the `datareps.json` that passes each element to the matching spawner
 5. **Spawners**: one spawner per visualization type, each creating the scene objects for its elements
-    - `PrefabSpawner`: helper that instantiates a prefab and sets its position, rotation, scale and material. It is the first child so that it initializes before the spawners that use it
+    - `PrefabSpawner`: helper that instantiates a prefab and sets its position, rotation, scale and material
     - `PlaneSpawner` and `TextSpawner`: spawners for textured planes and text from their prefab via the `PrefabSpawner`
     - `QuadSpawner` and `ArcSpawner`: spawners that build their mesh at runtime instead of using a prefab
     - **3DObjectSpawners**: spawners for 3D objects. They all use the generic `3DObjectSpawner` script and differ only in the prefab set in the Inspector
@@ -51,7 +51,7 @@ The connections between the scripts are set in the Inspector: `DataRepsLoader` h
 
 ## Local Development
 
-For local development that doesn't require tracking, you can directly see the changes inside Lens Studio in the [Scene](https://docs.lensstudio.com/develop/foundation/lens-studio-workflow/lens-studio-interface/panels#scene) panel.
+For local development that does not require tracking, you can directly see the changes inside Lens Studio in the [Scene](https://docs.lensstudio.com/develop/foundation/lens-studio-workflow/lens-studio-interface/panels#scene) panel.
 
 ![Scene Panel](Graphics/scene_panel.png)
 

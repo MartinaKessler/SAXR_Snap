@@ -14,7 +14,7 @@ Sample files are available on the SAXR sample server at `https://service.metason
 
 | Technology | Purpose |
 |---|---|
-| [Camera Kit](https://developers.snap.com/camera-kit/home) | SDK for Snap Lenses in the browser |
+| [Camera Kit](https://developers.snap.com/camera-kit/home) | SDK for displaying Snap Lenses in the browser |
 | [TypeScript](https://www.typescriptlang.org/docs/) | Programming language for the application code |
 | [Vite](https://vite.dev/) | Frontend build tool |
 | [GitHub Actions](https://docs.github.com/en/actions) & [GitHub Pages](https://docs.github.com/en/pages) | Automated build and static hosting of the application |
@@ -24,6 +24,7 @@ Sample files are available on the SAXR sample server at `https://service.metason
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/): LTS version
+- [Camera Kit](https://developers.snap.com/camera-kit/home): SDK activated
 - The SAXR Lens uploaded to the [Developer Portal](https://kit.snapchat.com/manage/), see [Testing with Camera Kit](../LensStudio/README.md#testing-with-camera-kit)
 
 ### Dependency Installation
@@ -36,7 +37,7 @@ npm install
 
 ### Developer Portal Setup
 
-The following steps are done on the [Developer Portal](https://kit.snapchat.com/manage/). A full explanation can be found in the [Camera Kit documentation](https://developers.snap.com/camera-kit/getting-started/setting-up-accounts).
+The following steps are done in the Developer Portal. A full explanation can be found in the [Camera Kit documentation](https://developers.snap.com/camera-kit/getting-started/setting-up-accounts).
 
 1. **API token**: Create a Camera Kit application and copy its staging API token.
 2. **Lens Group**: Create a Lens Group and add the SAXR Lens to it. It can take a while for a newly uploaded Lens to appear in the selection.
@@ -66,7 +67,7 @@ Add the environment variables manually as repository [secrets](https://docs.gith
 npm run dev
 ```
 
-Then open the URL shown in the terminal. With the development server, code changes are automatically shown in the browser.
+Then open the URL shown in the terminal. With the development server, code changes are automatically shown in the browser. Note that the browser on  a computer does not provide motion and orientation tracking, therefore the Lens cannot be loaded in this environment. Instead, test it on a mobile device, see following [section](#testing-on-a-mobile-device).
 
 ### Testing on a Mobile Device
 
