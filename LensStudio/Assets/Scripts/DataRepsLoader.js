@@ -68,6 +68,7 @@ function spawnDataReps(data) {
                     print("Warning: sphere width, depth and height are not equal, using width");
                 }
 
+                // TODO: enable spheres with different width, height, depth
                 scale = toWorldScale(obj.w);
                 script.sphereSpawner.spawnObject({
                     position: position,
@@ -169,6 +170,7 @@ function spawnDataReps(data) {
             case "arc": {
                 const kvs = parseKeyValuePairs(obj.asset);
                 const ratio = parseFloat(kvs.ratio);
+                // TODO: add default values instead of skipping rendering
                 if (isNaN(ratio)) {
                     print("Warning: arc ratio missing or invalid, skipping arc");
                     break;

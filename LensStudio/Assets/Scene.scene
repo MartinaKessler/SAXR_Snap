@@ -7,7 +7,6 @@
     - !<own> ac61f507-3bc3-4d9b-b4b3-8feeeb339a6c
     - !<own> 017be105-fc12-4217-82ea-a283aac3bf9f
     - !<own> 696f8802-99fd-481d-acf3-2d67cd513332
-    - !<own> 6c52f691-f905-47b7-9926-127435a048f5
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -72,7 +71,7 @@
 - !<SceneObject/00000000-0000-0065-0000-000000000064>
   PrefabRemaps:
     []
-  Name: Camera Object
+  Name: Camera
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
@@ -559,16 +558,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    - !<own> df54f601-77a3-430d-93fe-790bf77f7876
-    - !<own> f1507d94-5be7-4b53-ac09-0b16ac6765af
-    - !<own> 58a4fd78-8eb8-489d-a3e0-988f7b5a322b
-    - !<own> 41f8cfe5-c785-4272-84e0-5e685729ac3d
-    - !<own> 472a89d5-653a-4e59-b0f6-e76f59300e3d
-    - !<own> 5919875f-fdd5-4dec-8398-468117621c60
-    - !<own> 11dca15c-26c5-4053-a867-a7906dcafa3f
-    - !<own> 9925b1e3-d7ea-415d-9cad-613341651e31
-    - !<own> ddbf31d9-10ae-4a03-a812-4f7864d6a575
-    - !<own> 237e6ee1-633c-4a0e-95ac-85ceed5eb61a
+    []
   Components:
     - !<own> 3800dc86-8f8e-4b04-ab95-0609874846c3
 - !<ScriptComponent/3800dc86-8f8e-4b04-ab95-0609874846c3>
@@ -632,7 +622,7 @@
   RotationOptions: !<RotationOptions>
     InvertRotation: false
   SurfaceOptions: !<SurfaceOptions>
-    EnhanceWithNativeAR: false
+    EnhanceWithNativeAR: true
 - !<SceneObject/41f8cfe5-c785-4272-84e0-5e685729ac3d>
   PrefabRemaps:
     []
@@ -759,26 +749,8 @@
     "":
       useUrl: true
       jsonUrl: "https://service.metason.net/saxr/samples/fruits/datareps.json?"
-      jsonFile: !<reference.JsonAsset> 1505605f-9e1f-4162-be8a-fbaf0319dd3f
+      jsonFile: !<reference.JsonAsset> 712a5b98-bd3d-4d79-a302-6ce5e7ad5e6f
       sceneIndex: 0
-  ScriptTypes:
-    "":
-      {}
-- !<ScriptComponent/52cadc4a-0d68-46f3-9b75-793569083811>
-  PrefabRemaps:
-    []
-  Name: RemoteMediaLoader
-  Enabled: true
-  ScriptAsset: !<reference> c3aeeb58-7397-4fdf-bf72-1d08fca7b6f4
-  ScriptInputsDefault:
-    textureUrl: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      internetModule: !<reference.InternetModule> a09eb2dd-9781-4e26-a523-2db9e51d2476
-      remoteMediaModule: !<reference.RemoteMediaModule> 0600f675-6b91-4d87-b70b-eef4c54c729e
-      textureUrl: "https://service.metason.net/ar/content/viz/irisLOD/lc.png"
   ScriptTypes:
     "":
       {}
@@ -970,22 +942,6 @@
   ScriptTypes:
     "":
       {}
-- !<SceneObject/6c52f691-f905-47b7-9926-127435a048f5>
-  PrefabRemaps:
-    []
-  Name: Box
-  Enabled: false
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> b8724ef9-11f0-412a-bd0f-664ec37fa9f4
-    - !<own> 52cadc4a-0d68-46f3-9b75-793569083811
 - !<RenderMeshVisual/6f9e5546-d4c5-49e7-8e04-e8a195ad0d33>
   PrefabRemaps:
     []
@@ -1380,6 +1336,26 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/a9fbea59-993e-46ef-ad1a-b520e277ee87>
+  PrefabRemaps:
+    []
+  Name: 3DObjectSpawners
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> f1507d94-5be7-4b53-ac09-0b16ac6765af
+    - !<own> 58a4fd78-8eb8-489d-a3e0-988f7b5a322b
+    - !<own> 41f8cfe5-c785-4272-84e0-5e685729ac3d
+    - !<own> 472a89d5-653a-4e59-b0f6-e76f59300e3d
+    - !<own> 5919875f-fdd5-4dec-8398-468117621c60
+    - !<own> 11dca15c-26c5-4053-a867-a7906dcafa3f
+  Components:
+    []
 - !<RenderMeshVisual/ab474805-c329-490c-82b7-50fc0845d021>
   PrefabRemaps:
     []
@@ -1493,26 +1469,6 @@
   BlendNormals: false
   BlendShapes:
     {}
-- !<RenderMeshVisual/b8724ef9-11f0-412a-bd0f-664ec37fa9f4>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> bb5cf0f5-71d6-4550-bfe6-8c60844bc1be
-  Mesh: !<reference> 20919922-8abb-4063-b482-1fc63f615d5f
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<ScriptComponent/b963682e-1ef3-4994-88cc-e2a43ae2aa89>
   PrefabRemaps:
     []
@@ -1605,7 +1561,7 @@
     - !<own> 1571b317-4b6d-4cbb-9baf-052e4b031a8a
     - !<own> 0b1ace25-05db-4b0f-83f6-d8c9942e7498
     - !<own> 29e2bbc4-ea09-44e6-a0d7-5d19e48de8de
-    - !<own> 29e889e0-fbbb-4cba-9795-86edfb4824b6
+    - !<own> dc44333c-9505-48bf-965f-5465dde15ef4
   Components:
     []
 - !<ScriptComponent/c8923c4f-0103-4d81-978f-dd3a511d0c4e>
@@ -1711,6 +1667,26 @@
     []
   Components:
     - !<own> a8b83f67-eca8-4327-9c4b-c960b3dd67d8
+- !<SceneObject/dc44333c-9505-48bf-965f-5465dde15ef4>
+  PrefabRemaps:
+    []
+  Name: Spawners
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 29e889e0-fbbb-4cba-9795-86edfb4824b6
+    - !<own> df54f601-77a3-430d-93fe-790bf77f7876
+    - !<own> 9925b1e3-d7ea-415d-9cad-613341651e31
+    - !<own> ddbf31d9-10ae-4a03-a812-4f7864d6a575
+    - !<own> 237e6ee1-633c-4a0e-95ac-85ceed5eb61a
+    - !<own> a9fbea59-993e-46ef-ad1a-b520e277ee87
+  Components:
+    []
 - !<SceneObject/ddbf31d9-10ae-4a03-a812-4f7864d6a575>
   PrefabRemaps:
     []

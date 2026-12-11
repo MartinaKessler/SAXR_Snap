@@ -62,6 +62,7 @@ await session.setSource(source);
 await session.play();
 
 const lens = await cameraKit.lensRepository.loadLens(
+    // TODO: rename this env variable to SAXR
     import.meta.env.VITE_SAXR_IRIS,
     import.meta.env.VITE_GROUP_ID,
 );

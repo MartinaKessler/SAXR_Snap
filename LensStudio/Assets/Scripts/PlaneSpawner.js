@@ -6,14 +6,13 @@
 
 const planeTextures = {
     // needed for when global.config.useUrl = false
-    // // iris
-    // "xy.png":  requireAsset("../Datasets/iris/xy.png"),
-    // "-xy.png": requireAsset("../Datasets/iris/-xy.png"),
-    // "xz.png":  requireAsset("../Datasets/iris/xz.png"),
-    // "xz.png":  requireAsset("../Datasets/irisLOD/xz.png"),
-    // "zy.png":  requireAsset("../Datasets/iris/zy.png"),
-    // "-zy.png": requireAsset("../Datasets/iris/-zy.png"),
-    // "lc.png":  requireAsset("../Datasets/iris/lc.png"),
+    // iris
+    "xy.png": requireAsset("../Datasets/iris/xy.png"),
+    "-xy.png": requireAsset("../Datasets/iris/-xy.png"),
+    "xz.png": requireAsset("../Datasets/iris/xz.png"),
+    "zy.png": requireAsset("../Datasets/iris/zy.png"),
+    "-zy.png": requireAsset("../Datasets/iris/-zy.png"),
+    "lc.png": requireAsset("../Datasets/iris/lc.png"),
 
     // // irisLOD
     // "xy.png":  requireAsset("../Datasets/irisLOD/xy.png"),
@@ -53,16 +52,16 @@ const planeTextures = {
     // "-zy.png": requireAsset("../Datasets/energy/-zy.png"),
     // "lc.png":  requireAsset("../Datasets/energy/lc.png"),
 
-    // eco
-    "xy.png": requireAsset("../Datasets/eco/xy.png"),
-    "-xy.png": requireAsset("../Datasets/eco/-xy.png"),
-    "xz.png": requireAsset("../Datasets/eco/xz.png"),
-    "zy.png": requireAsset("../Datasets/eco/zy.png"),
-    "-zy.png": requireAsset("../Datasets/eco/-zy.png"),
-    "lc.png": requireAsset("../Datasets/eco/lc.png"),
-    "CNflag.png": requireAsset("../Datasets/eco/CNflag.png"),
-    "EUflag.png": requireAsset("../Datasets/eco/EUflag.png"),
-    "USflag.png": requireAsset("../Datasets/eco/USflag.png"),
+    // // eco
+    // "xy.png": requireAsset("../Datasets/eco/xy.png"),
+    // "-xy.png": requireAsset("../Datasets/eco/-xy.png"),
+    // "xz.png": requireAsset("../Datasets/eco/xz.png"),
+    // "zy.png": requireAsset("../Datasets/eco/zy.png"),
+    // "-zy.png": requireAsset("../Datasets/eco/-zy.png"),
+    // "lc.png": requireAsset("../Datasets/eco/lc.png"),
+    // "CNflag.png": requireAsset("../Datasets/eco/CNflag.png"),
+    // "EUflag.png": requireAsset("../Datasets/eco/EUflag.png"),
+    // "USflag.png": requireAsset("../Datasets/eco/USflag.png"),
 
     // // ingredients
     // "lc.png": requireAsset("../Datasets/ingredients/lc.png"),
