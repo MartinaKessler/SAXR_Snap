@@ -5,6 +5,7 @@
 - improve main.ts code, make it robust for different browsers and production setup
 - find out how to clear the cache, e.g. https://service.metason.net/saxr/samples/eco/datareps.json and https://service.metason.net/saxr/samples/fruits/datareps.json serve old versions of the file, appending e.g. ?nocache=123 to the URL serves the new file, only needed in Lens Studio, works fine in the browser
 - adapt the test scene to include all types, add arc, image, etc.
+- add warning in browser without motion & orientation tracking that the lens needs this tracking
 
 ## Documentation
 - improve documentation in SAXR Repo:

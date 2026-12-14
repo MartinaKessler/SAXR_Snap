@@ -1,4 +1,10 @@
-import { bootstrapCameraKit, createMediaStreamSource } from "@snap/camera-kit";
+import {
+    bootstrapCameraKit,
+    createMediaStreamSource,
+    type CameraKit,
+    type CameraKitSession,
+    type Lens,
+} from "@snap/camera-kit";
 
 async function getCamera(): Promise<MediaStream | null> {
     try {
@@ -6,7 +12,6 @@ async function getCamera(): Promise<MediaStream | null> {
             video: { facingMode: "environment" },
         });
     } catch (e) {
-        console.error("getUserMedia failed:", e);
         const name = e instanceof Error ? e.name : String(e);
         let hint = "The camera could not be started.";
         if (name === "NotAllowedError") {
@@ -16,16 +21,28 @@ async function getCamera(): Promise<MediaStream | null> {
         } else if (name === "NotReadableError") {
             hint = "The camera is in use by another app.";
         }
-        alert(`${hint}\n(${name})`);
+        logError(`getUserMedia failed: ${e}\n${hint}`);
         return null;
+    }
+}
+
+// configure if error messages are shown as pop up alerts, so they can be seen on mobile devices where it is hard to reach the console
+// TODO: set it to false for the production release?
+const allowAlertPopUp = true;
+
+function logError(errorMessage: string) {
+    console.error(errorMessage);
+    if (allowAlertPopUp) {
+        alert(errorMessage);
     }
 }
 
 const jsonForm = document.getElementById("json-form") as HTMLFormElement;
 const jsonInput = document.getElementById("json-url") as HTMLInputElement;
+const liveRenderTarget = document.getElementById("canvas") as HTMLCanvasElement;
 
 jsonForm.addEventListener("submit", async (event) => {
-    event.preventDefault(); // prevent the browser from reloading the page (default form behaviour)
+    event.preventDefault(); // prevent the browser from reloading the page, which is the default form behaviour
     await applyJson(jsonInput.value);
 });
 
@@ -35,19 +52,27 @@ let applyJson = async (url: string) => {
 };
 
 const token = import.meta.env.VITE_API_KEY;
-const cameraKit = await bootstrapCameraKit({
-    apiToken: token,
-    logger: "console",
-});
+if (!token) {
+    logError(`Error with env variables: VITE_API_KEY: ${token}`);
+    throw new Error("Missing VITE_API_KEY");
+}
 
-const liveRenderTarget = document.getElementById("canvas") as HTMLCanvasElement;
-const session = await cameraKit.createSession({ liveRenderTarget });
+let cameraKit: CameraKit;
+let session: CameraKitSession;
+try {
+    cameraKit = await bootstrapCameraKit({
+        apiToken: token,
+        logger: "console",
+    });
+    session = await cameraKit.createSession({ liveRenderTarget });
+} catch (e) {
+    logError(`Camera Kit setup failed: ${e}`);
+    throw e;
+}
 
-// TODO: remove this for the production release?
 session.events.addEventListener("error", (event) => {
     const { error, lens } = event.detail;
-    console.error("Lens error:", lens.name, error);
-    alert(`Lens error (${lens.name}): ${error.name}: ${error.message}`);
+    logError(`Lens error (${lens.name}): ${error.name}: ${error.message}`);
 });
 
 const mediaStream = await getCamera();
@@ -55,20 +80,42 @@ if (!mediaStream) {
     throw new Error("No camera stream");
 }
 
-const source = createMediaStreamSource(mediaStream, {
-    cameraType: "environment",
-});
-await session.setSource(source);
-await session.play();
+try {
+    const source = createMediaStreamSource(mediaStream, {
+        cameraType: "environment",
+    });
+    await session.setSource(source);
+    await session.play();
+} catch (e) {
+    logError(`Starting the camera feed failed: ${e}`);
+    throw e;
+}
 
-const lens = await cameraKit.lensRepository.loadLens(
-    // TODO: rename this env variable to SAXR
-    import.meta.env.VITE_SAXR,
-    import.meta.env.VITE_GROUP_ID,
-);
+let lens: Lens | null = null;
 
-applyJson = async (url: string) => {
-    await session.applyLens(lens, { launchParams: { url: url } });
-};
+if (!import.meta.env.VITE_SAXR_LENS_ID || !import.meta.env.VITE_GROUP_ID) {
+    logError(
+        `Error with env variables: VITE_SAXR_LENS_ID: ${import.meta.env.VITE_SAXR_LENS_ID}, VITE_GROUP_ID: ${import.meta.env.VITE_GROUP_ID}`,
+    );
+} else {
+    try {
+        lens = await cameraKit.lensRepository.loadLens(
+            import.meta.env.VITE_SAXR_LENS_ID,
+            import.meta.env.VITE_GROUP_ID,
+        );
+    } catch (e) {
+        logError(`loadLens failed: ${e}`);
+    }
+}
 
-await applyJson(jsonInput.value);
+if (lens !== null) {
+    const loadedLens = lens;
+    applyJson = async (url: string) => {
+        try {
+            await session.applyLens(loadedLens, { launchParams: { url: url } });
+        } catch (e) {
+            logError(`applyLens failed: ${e}`);
+        }
+    };
+    await applyJson(jsonInput.value);
+}

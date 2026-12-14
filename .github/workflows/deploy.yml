@@ -44,7 +44,7 @@ jobs:
               working-directory: ./CameraKit
               env:
                   VITE_API_KEY: ${{ secrets.VITE_API_KEY }}
-                  VITE_SAXR: ${{ secrets.VITE_SAXR }}
+                  VITE_SAXR_LENS_ID: ${{ secrets.VITE_SAXR_LENS_ID }}
                   VITE_GROUP_ID: ${{ secrets.VITE_GROUP_ID }}
             - name: Setup Pages
               uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6

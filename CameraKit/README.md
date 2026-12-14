@@ -53,7 +53,7 @@ Create a `.env` file in the `CameraKit` folder:
 
 ```env
 VITE_API_KEY=<Camera Kit API token>
-VITE_SAXR=<Lens ID of the SAXR Lens>
+VITE_SAXR_LENS_ID=<Lens ID of the SAXR Lens>
 VITE_GROUP_ID=<Lens Group ID>
 ```
 
@@ -97,7 +97,7 @@ npm run preview
 Every push to the `main` branch triggers the [deploy workflow](../.github/workflows/deploy.yml), which:
 
 1. installs the dependencies with `npm ci`
-2. builds the application with the Camera Kit credentials from the repository's secrets (`VITE_API_KEY`, `VITE_SAXR`, `VITE_GROUP_ID`)
+2. builds the application with the Camera Kit credentials from the repository's secrets (`VITE_API_KEY`, `VITE_SAXR_LENS_ID`, `VITE_GROUP_ID`)
 3. publishes the `dist/` folder to GitHub Pages
 
 The workflow can also be started manually from the Actions tab. Because the site is served from `/SAXR_Snap/`, `base` is set accordingly in [vite.config.ts](vite.config.ts).
