@@ -72,7 +72,7 @@
   PrefabRemaps:
     []
   Name: Camera
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 40.000000}
@@ -741,15 +741,14 @@
   Enabled: true
   ScriptAsset: !<reference> 3f742bf9-70ae-46d7-9c5a-8c35c778616a
   ScriptInputsDefault:
-    useUrl: true
     sceneIndex: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      useUrl: true
-      jsonUrl: "https://service.metason.net/saxr/samples/iris/datareps.json?"
-      jsonFile: !<reference.JsonAsset> 712a5b98-bd3d-4d79-a302-6ce5e7ad5e6f
+      useUrl: false
+      jsonUrl: "https://service.metason.net/saxr/samples/fruits/datareps.json?"
+      jsonFile: !<reference.JsonAsset> 56555e90-5c89-4f61-bd1e-b9c0b072a559
       sceneIndex: 0
   ScriptTypes:
     "":

@@ -68,8 +68,7 @@ function spawnDataReps(data) {
                     print("Warning: sphere width, depth and height are not equal, using width");
                 }
 
-                // TODO: enable spheres with different width, height, depth
-                scale = toWorldScale(obj.w);
+                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.sphereSpawner.spawnObject({
                     position: position,
                     scale: scale,
@@ -157,7 +156,6 @@ function spawnDataReps(data) {
                 const upperLeft = position.add(
                     toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(-0.5)),
                 );
-                // TODO: add y offset of xz plane, or check if offset is always at 0
                 const lowerLeft = new vec3(upperLeft.x, 0, upperLeft.z);
                 const lowerRight = new vec3(upperRight.x, 0, upperRight.z);
                 script.quadSpawner.spawnQuad({
@@ -169,21 +167,20 @@ function spawnDataReps(data) {
 
             case "arc": {
                 const kvs = parseKeyValuePairs(obj.asset);
-                const ratio = parseFloat(kvs.ratio);
-                // TODO: add default values instead of skipping rendering
+                let ratio = parseFloat(kvs.ratio);
                 if (isNaN(ratio)) {
-                    print("Warning: arc ratio missing or invalid, skipping arc");
-                    break;
+                    print("Warning: arc ratio missing or invalid, using default value 0.5");
+                    ratio = 0.5;
                 }
-                const startAngle = parseFloat(kvs.start);
+                let startAngle = parseFloat(kvs.start);
                 if (isNaN(startAngle)) {
-                    print("Warning: arc start angle missing or invalid, skipping arc");
-                    break;
+                    print("Warning: arc start angle missing or invalid, using default value 0");
+                    startAngle = 0;
                 }
-                const sweepAngle = parseFloat(kvs.angle);
+                let sweepAngle = parseFloat(kvs.angle);
                 if (isNaN(sweepAngle) || sweepAngle === 0) {
-                    print("Warning: arc start angle missing or invalid, skipping arc");
-                    break;
+                    print("Warning: arc start angle missing or invalid, using default value 90");
+                    sweepAngle = 90;
                 }
                 if (obj.w !== obj.d) {
                     print("Warning: arc width and depth are not equal, using width");

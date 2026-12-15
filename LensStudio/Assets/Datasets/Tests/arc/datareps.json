@@ -1,0 +1,190 @@
+[
+    [
+        {
+            "type": "encoding",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 0.8,
+            "d": 0.8,
+            "h": 0.8,
+            "asset": "specs.json"
+        },
+        {
+            "type": "arc",
+            "x": -0.3,
+            "y": 0.4,
+            "z": 0.0,
+            "w": 0.1,
+            "h": 0.05,
+            "d": 0.1,
+            "color": "#ffffff",
+            "asset": ""
+        },
+        {
+            "type": "arc",
+            "x": -0.18,
+            "y": 0.4,
+            "z": 0.0,
+            "w": 0.1,
+            "h": 0.05,
+            "d": 0.1,
+            "color": "#ffbedf",
+            "asset": "ratio:0.5;start:45;angle:90"
+        },
+        {
+            "type": "arc",
+            "x": -0.06,
+            "y": 0.4,
+            "z": 0.0,
+            "w": 0.1,
+            "h": 0.05,
+            "d": 0.1,
+            "color": "#ff9ecf",
+            "asset": "ratio:0.5;start:0;angle:270"
+        },
+        {
+            "type": "arc",
+            "x": 0.06,
+            "y": 0.4,
+            "z": 0.0,
+            "w": 0.1,
+            "h": 0.05,
+            "d": 0.1,
+            "color": "#ff7ebf",
+            "asset": "ratio:0.2;start:0;angle:90"
+        },
+        {
+            "type": "arc",
+            "x": 0.18,
+            "y": 0.4,
+            "z": 0.0,
+            "w": 0.1,
+            "h": 0.05,
+            "d": 0.1,
+            "color": "#c53f86",
+            "asset": "ratio:0;start:0;angle:90"
+        },
+        {
+            "type": "arc",
+            "x": 0.3,
+            "y": 0.4,
+            "z": 0.0,
+            "w": 0.1,
+            "h": 0.15,
+            "d": 0.1,
+            "color": "#8b004c",
+            "asset": "ratio:0.5;start:0;angle:90"
+        },
+        {
+            "type": "text",
+            "x": -0.3,
+            "y": 0.32,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "default"
+        },
+        {
+            "type": "text",
+            "x": -0.18,
+            "y": 0.32,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "start = 45"
+        },
+        {
+            "type": "text",
+            "x": -0.06,
+            "y": 0.32,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "sweep = 270"
+        },
+        {
+            "type": "text",
+            "x": 0.06,
+            "y": 0.32,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "ratio = 0.2"
+        },
+        {
+            "type": "text",
+            "x": 0.18,
+            "y": 0.32,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "ratio = 0"
+        },
+        {
+            "type": "text",
+            "x": 0.3,
+            "y": 0.32,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "height = 0.15"
+        },
+        {
+            "type": "text",
+            "x": -0.3,
+            "y": 0.295,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "ratio = 0.5"
+        },
+        {
+            "type": "text",
+            "x": -0.3,
+            "y": 0.27,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "start = 0"
+        },
+        {
+            "type": "text",
+            "x": -0.3,
+            "y": 0.245,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "sweep = 90"
+        },
+        {
+            "type": "text",
+            "x": -0.3,
+            "y": 0.22,
+            "z": 0.0,
+            "w": 0.05,
+            "h": 0.015,
+            "d": 0.0,
+            "color": "#ffffff",
+            "asset": "height = 0.05"
+        }
+    ]
+]

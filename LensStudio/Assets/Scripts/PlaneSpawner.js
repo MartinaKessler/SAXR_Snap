@@ -7,12 +7,12 @@
 const planeTextures = {
     // needed for when global.config.useUrl = false
     // iris
-    "xy.png": requireAsset("../Datasets/iris/xy.png"),
-    "-xy.png": requireAsset("../Datasets/iris/-xy.png"),
-    "xz.png": requireAsset("../Datasets/iris/xz.png"),
-    "zy.png": requireAsset("../Datasets/iris/zy.png"),
-    "-zy.png": requireAsset("../Datasets/iris/-zy.png"),
-    "lc.png": requireAsset("../Datasets/iris/lc.png"),
+    // "xy.png": requireAsset("../Datasets/iris/xy.png"),
+    // "-xy.png": requireAsset("../Datasets/iris/-xy.png"),
+    // "xz.png": requireAsset("../Datasets/iris/xz.png"),
+    // "zy.png": requireAsset("../Datasets/iris/zy.png"),
+    // "-zy.png": requireAsset("../Datasets/iris/-zy.png"),
+    // "lc.png": requireAsset("../Datasets/iris/lc.png"),
 
     // // irisLOD
     // "xy.png":  requireAsset("../Datasets/irisLOD/xy.png"),
@@ -78,6 +78,19 @@ const planeTextures = {
 
     // fruits
     // "xz+p.png": requireAsset("../Datasets/fruits/xz+p.png"),
+
+    // Tests/image
+    "USflag.png": requireAsset("../Datasets/Tests/image/USflag.png"),
+
+    // Tests/planes
+    "xy.png": requireAsset("../Datasets/Tests/planes/xy.png"),
+    "-xy.png": requireAsset("../Datasets/Tests/planes/-xy.png"),
+    "xz.png": requireAsset("../Datasets/Tests/planes/xz.png"),
+    "zy.png": requireAsset("../Datasets/Tests/planes/zy.png"),
+    "-zy.png": requireAsset("../Datasets/Tests/planes/-zy.png"),
+
+    // Tests/labels
+    "lc.png": requireAsset("../Datasets/Tests/legends/lc.png"),
 };
 
 // Rotation that maps the plane prefab (lying in XZ) onto each data plane type

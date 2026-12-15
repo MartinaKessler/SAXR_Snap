@@ -2,7 +2,6 @@
 
 ## Code Improvements
 - comments in code marked as `TODO:`
-- improve main.ts code, make it robust for different browsers and production setup
 - find out how to clear the cache, e.g. https://service.metason.net/saxr/samples/eco/datareps.json and https://service.metason.net/saxr/samples/fruits/datareps.json serve old versions of the file, appending e.g. ?nocache=123 to the URL serves the new file, only needed in Lens Studio, works fine in the browser
 - adapt the test scene to include all types, add arc, image, etc.
 - add warning in browser without motion & orientation tracking that the lens needs this tracking
@@ -15,13 +14,16 @@
 - explain how to disable Prettier & ESLint
 - upate screenshots (only when the project is stable or before the release to the public, don't add every change individually, takes too much time)
 - check Push to Web: https://developers.snap.com/camera-kit/integrate-sdk/web/guides/push-2-web for faster testing
+- tests: add datareps.json & screenshots (maybe generate glb with Blender, view on Mac for nicer background) to main SAXR repository
 
 ## New Features
 - surface
 - implement scene & stage
 - implement placement of the scene in the world?, maybe tell it on which height to render, tapping to place it on a table/floor?
 - add tap on screen or programatically initiate it to ask for motion tracking permissions on mobile device
+- way to show 3D mode on desktop?
 - maybe publish the examples as one hardcoded Snap Lens, switching between the different data sets
+- idea: create a testing website: generate glb of testing datareps.json with Blender, create a website with [model-viewer](https://modelviewer.dev/) tag, add the model to view it in 3D within the browser
 
 ## Research
 - find out how to publish a lens on Snap, how the review process is, etc.
