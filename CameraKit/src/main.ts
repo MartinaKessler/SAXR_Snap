@@ -27,7 +27,7 @@ async function getCamera(): Promise<MediaStream | null> {
 }
 
 // configure if error messages are shown as pop up alerts, so they can be seen on mobile devices where it is hard to reach the console
-// TODO: set it to false for the production release?
+// TODO: maybe set it to false for the production release?
 const allowAlertPopUp = true;
 
 function logError(errorMessage: string) {

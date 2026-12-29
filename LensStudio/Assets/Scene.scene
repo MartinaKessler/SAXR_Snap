@@ -527,7 +527,26 @@
       plusSpawner: !<reference.ScriptComponent> 6c4ef9bc-7ddd-4b4f-81c0-07e136ec52fc
       quadSpawner: !<reference.ScriptComponent> 389ad49c-60c4-431b-b83a-6691aea9093c
       arcSpawner: !<reference.ScriptComponent> eee79863-fe91-416c-8531-3fd67f2b23c8
+      surfaceSpawner: !<reference.ScriptComponent> 264bf449-c9ad-48a7-8c02-fe5fab96ae76
       textSpawner: !<reference.ScriptComponent> 8ddeeedc-2386-405f-9229-6aba36179000
+  ScriptTypes:
+    "":
+      {}
+- !<ScriptComponent/264bf449-c9ad-48a7-8c02-fe5fab96ae76>
+  PrefabRemaps:
+    []
+  Name: SurfaceSpawner
+  Enabled: true
+  ScriptAsset: !<reference> cbb04ceb-7b54-4018-bb09-838d9a85bb69
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      remoteMediaLoader: !<reference.ScriptComponent> 164bac00-22a0-4ca0-a98f-974b9905b68c
+      material: !<reference.Material> 0441831b-0e55-42d2-9690-79c56dd8c2de
+      sphereSpawner: !<reference.ScriptComponent> 570283b4-6fec-4755-accb-8bd845993d06
   ScriptTypes:
     "":
       {}
@@ -741,14 +760,15 @@
   Enabled: true
   ScriptAsset: !<reference> 3f742bf9-70ae-46d7-9c5a-8c35c778616a
   ScriptInputsDefault:
+    useUrl: true
     sceneIndex: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      useUrl: false
-      jsonUrl: "https://service.metason.net/saxr/samples/fruits/datareps.json?"
-      jsonFile: !<reference.JsonAsset> 56555e90-5c89-4f61-bd1e-b9c0b072a559
+      useUrl: true
+      jsonUrl: "https://service.metason.net/saxr/samples/mesh/datareps.json?"
+      jsonFile: !<reference.JsonAsset> 146d1c51-c368-4fdd-b2f3-b22100d86702
       sceneIndex: 0
   ScriptTypes:
     "":
@@ -860,7 +880,7 @@
     - 48cacc21-6821-473d-a33a-02649b148c5b: f5fc5f23-93a4-47b8-5674-5c588ea037a2
     - 6094828f-08fb-4585-a22f-a84e688322cf: f8947112-a0b0-4d8c-6f44-edb2e8032515
   Name: Sphere
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -1112,6 +1132,22 @@
   Components:
     - !<own> b5f2c8d4-078d-4ca3-807d-ed9b6e6761de
     - !<own> 4810edd1-d8fe-4198-af49-b2bc0dd74b33
+- !<ScriptComponent/8a2ecfb7-f132-48d5-92e1-418f617b84f5>
+  PrefabRemaps:
+    []
+  Name: ScaleUtils
+  Enabled: true
+  ScriptAsset: !<reference> 7d0a0c1b-d2d9-462b-83f0-395c37aeb93a
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/8d333d04-b8e1-41db-a09c-ae4b2893989a>
   PrefabRemaps:
     []
@@ -1682,6 +1718,7 @@
     - !<own> df54f601-77a3-430d-93fe-790bf77f7876
     - !<own> 9925b1e3-d7ea-415d-9cad-613341651e31
     - !<own> ddbf31d9-10ae-4a03-a812-4f7864d6a575
+    - !<own> f93519f1-d856-4618-a947-c16b2eef5af3
     - !<own> 237e6ee1-633c-4a0e-95ac-85ceed5eb61a
     - !<own> a9fbea59-993e-46ef-ad1a-b520e277ee87
   Components:
@@ -1851,6 +1888,7 @@
     - !<own> 5bbcafed-3231-4c17-8281-851d95e55fe2
     - !<own> 68664c0b-4902-4691-ae9d-7843170ff31d
     - !<own> 1279d6c3-61d4-4184-83a3-53712420e2e8
+    - !<own> 8a2ecfb7-f132-48d5-92e1-418f617b84f5
 - !<SceneObject/f9068e87-3f87-49a7-8102-787fac42e074>
   PrefabRemaps:
     []
@@ -1882,6 +1920,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/f93519f1-d856-4618-a947-c16b2eef5af3>
+  PrefabRemaps:
+    []
+  Name: SurfaceSpawner
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 264bf449-c9ad-48a7-8c02-fe5fab96ae76
 - !<RenderMeshVisual/fb2ac66d-0152-4dbc-801f-a32fabe38541>
   PrefabRemaps:
     []

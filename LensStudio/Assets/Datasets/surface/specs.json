@@ -1,0 +1,32 @@
+{
+    "encoding": {
+        "x": {
+            "field": "x",
+            "title": "x",
+            "scale": { "domain": [0.0356322174595136, 99.89860038015028], "range": [-0.25, 0.25] },
+            "type": "quantitative"
+        },
+        "y": {
+            "field": "y",
+            "title": "y",
+            "type": "quantitative",
+            "scale": { "domain": [-0.4338859590605238, 1.996076607318119], "range": [0.0, 0.3] }
+        },
+        "z": {
+            "field": "z",
+            "title": "z",
+            "scale": { "domain": [0.0441481087470996, 99.95540559748956], "range": [-0.25, 0.25] },
+            "type": "quantitative"
+        },
+        "color": {
+            "field": "y",
+            "title": "y",
+            "type": "quantitative",
+            "labels": [-0.4338859590605238, 1.996076607318119],
+            "scale": {
+                "domain": [-0.4338859590605238, 1.996076607318119],
+                "range": ["#fff5eb", "#7f2704"]
+            }
+        }
+    }
+}

@@ -40,7 +40,7 @@ function loadResource(url) {
  * Asynchronous: returns immediately, onLoaded is called once the download has finished
  * Does nothing (except log) if remote loading is not supported in this runtime
  * @param {Function} [onLoaded]          called with options once the texture has loaded
- * @param {Object}   options             passed to onLoaded with options.texture set to the loaded texture
+ * @param {Object}   options             passed to onLoaded with options.texture containing the loaded texture
  * @param {string}   options.textureName image URL
  */
 function loadTexture(onLoaded, options) {
@@ -53,7 +53,6 @@ function loadTexture(onLoaded, options) {
     script.remoteMediaModule.loadResourceAsImageTexture(
         resource,
         function (texture) {
-            // print("RemoteTexture: loaded " + url);
             if (onLoaded) {
                 try {
                     options.texture = texture;
@@ -91,7 +90,6 @@ function loadJson(url, onLoaded) {
     script.remoteMediaModule.loadResourceAsString(
         resource,
         function (jsonString) {
-            // print("RemoteJSON: loaded " + url);
             let data;
             try {
                 data = JSON.parse(jsonString);
@@ -114,8 +112,48 @@ function loadJson(url, onLoaded) {
     );
 }
 
+/**
+ * Download an text file and pass it to onLoaded as options.fileString
+ * Asynchronous: returns immediately, onLoaded is called once the download has finished
+ * Does nothing (except log) if remote loading is not supported in this runtime
+ * @param {Function} [onLoaded]       called with options once the file has loaded
+ * @param {Object}   options          passed to onLoaded with options.fileString containing the loaded file string
+ * @param {string}   options.fileName file URL
+ */
+function loadTextFile(onLoaded, options) {
+    const url = resolveUrl(options.fileName);
+    const resource = loadResource(url);
+    if (!resource || typeof script.remoteMediaModule.loadResourceAsString !== "function") {
+        return;
+    }
+    script.remoteMediaModule.loadResourceAsString(
+        resource,
+        function (string) {
+            if (onLoaded) {
+                try {
+                    options.fileString = string;
+                    onLoaded(options);
+                } catch (e) {
+                    print(
+                        "RemoteTextFile: error in onLoaded callback for " +
+                            url +
+                            ": " +
+                            e +
+                            "\n" +
+                            e.stack,
+                    );
+                }
+            }
+        },
+        function (error) {
+            print("RemoteTextFile: failed to load " + url + ": " + error);
+        },
+    );
+}
+
 script.loadTexture = loadTexture;
 script.loadJson = loadJson;
+script.loadTextFile = loadTextFile;
 
 script.createEvent("OnStartEvent").bind(function () {
     global.inputUtils.warnIfMissing(script, ["internetModule", "remoteMediaModule", "textureUrl"]);

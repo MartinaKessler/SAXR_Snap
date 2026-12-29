@@ -11,22 +11,10 @@
 // @input Component.ScriptComponent plusSpawner
 // @input Component.ScriptComponent quadSpawner
 // @input Component.ScriptComponent arcSpawner
+// @input Component.ScriptComponent surfaceSpawner
 // @input Component.ScriptComponent textSpawner
 
-const WORLD_SCALE = 100; // converts from units of the json (m) to units in Lens Studio (cm)
 const LINE_WIDTH = 0.2; // width (cm) of the visualization type "line"
-
-/**
- * Convert a value (m) into Lens Studio world-space (cm) by applying WORLD_SCALE
- * @param   {number|vec3} value a plain number or a vec3
- * @returns {number|vec3}       value in cm
- */
-function toWorldScale(value) {
-    if (typeof value === "number") {
-        return value * WORLD_SCALE;
-    }
-    return value.uniformScale(WORLD_SCALE);
-}
 
 /**
  * Parse an attribute string of key:value pairs separated by ";" into an object
@@ -53,11 +41,9 @@ function parseKeyValuePairs(str) {
  * @param {Array[]} data parsed datareps.json, one array of elements per scene
  */
 function spawnDataReps(data) {
-    // TODO: generalize code for array with several elements (stage & scenes)
     for (const obj of data[global.config.sceneIndex]) {
-        // TODO: implement upper case stage elements separately
         const type = obj.type.toLowerCase();
-        const position = toWorldScale(new vec3(obj.x, obj.y, obj.z));
+        const position = global.scaleUtils.toWorldScale(new vec3(obj.x, obj.y, obj.z));
         const color = obj.color ? global.colorUtils.toColor(obj.color) : undefined;
         let scale;
         let rotation = null;
@@ -68,7 +54,7 @@ function spawnDataReps(data) {
                     print("Warning: sphere width, depth and height are not equal, using width");
                 }
 
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.sphereSpawner.spawnObject({
                     position: position,
                     scale: scale,
@@ -78,13 +64,13 @@ function spawnDataReps(data) {
             }
 
             case "box": {
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.boxSpawner.spawnObject({ position: position, scale: scale, color: color });
                 break;
             }
 
             case "cylinder": {
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.cylinderSpawner.spawnObject({
                     position: position,
                     scale: scale,
@@ -95,7 +81,7 @@ function spawnDataReps(data) {
 
             case "pyramid":
             case "pyramid_down": {
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 if (type === "pyramid_down") {
                     rotation = quat.fromEulerAngles(Math.PI, 0, 0);
                 }
@@ -109,7 +95,7 @@ function spawnDataReps(data) {
             }
 
             case "octahedron": {
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.octahedronSpawner.spawnObject({
                     position: position,
                     scale: scale,
@@ -120,7 +106,7 @@ function spawnDataReps(data) {
 
             case "plus":
             case "cross": {
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 if (type === "cross") {
                     rotation = quat.fromEulerAngles(0, 0, Math.PI / 4);
                 }
@@ -134,7 +120,7 @@ function spawnDataReps(data) {
             }
 
             case "line": {
-                const direction = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                const direction = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 const length = direction.length;
                 scale = new vec3(LINE_WIDTH, length, LINE_WIDTH);
                 if (length > 1e-6) {
@@ -151,10 +137,12 @@ function spawnDataReps(data) {
 
             case "area": {
                 const upperRight = position.add(
-                    toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(0.5)),
+                    global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(0.5)),
                 );
                 const upperLeft = position.add(
-                    toWorldScale(new vec3(obj.w, obj.h, obj.d).uniformScale(-0.5)),
+                    global.scaleUtils.toWorldScale(
+                        new vec3(obj.w, obj.h, obj.d).uniformScale(-0.5),
+                    ),
                 );
                 const lowerLeft = new vec3(upperLeft.x, 0, upperLeft.z);
                 const lowerRight = new vec3(upperRight.x, 0, upperRight.z);
@@ -186,12 +174,12 @@ function spawnDataReps(data) {
                     print("Warning: arc width and depth are not equal, using width");
                 }
 
-                const outerRadius = toWorldScale(obj.w / 2);
+                const outerRadius = global.scaleUtils.toWorldScale(obj.w / 2);
                 script.arcSpawner.spawnArc({
                     position: position,
                     outerRadius: outerRadius,
                     innerRadius: outerRadius * ratio,
-                    height: toWorldScale(obj.h),
+                    height: global.scaleUtils.toWorldScale(obj.h),
                     startAngle: startAngle,
                     sweepAngle: sweepAngle,
                     color: color,
@@ -199,16 +187,23 @@ function spawnDataReps(data) {
                 break;
             }
 
+            case "surface": {
+                script.surfaceSpawner.spawnSurface({
+                    fileName: obj.asset,
+                });
+                break;
+            }
+
             case "text": {
-                scale = toWorldScale(obj.h);
+                scale = global.scaleUtils.toWorldScale(obj.h);
 
                 if (obj.h === 0) {
                     // flat for height = 0, upright for depth = 0
                     rotation = quat.fromEulerAngles(-Math.PI / 2, 0, 0);
-                    scale = toWorldScale(obj.d);
+                    scale = global.scaleUtils.toWorldScale(obj.d);
                 }
 
-                script.textSpawner.spawnObject({
+                script.textSpawner.spawnText({
                     position: position,
                     rotation: rotation,
                     scale: scale,
@@ -220,11 +215,11 @@ function spawnDataReps(data) {
 
             case "image": {
                 rotation = quat.fromEulerAngles(0, 0, 0);
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 if (obj.d === 0) {
                     // upright for depth = 0, flat for height = 0
                     // for flat images: swap d and h, because the plane in Lens Studio has extensions in width & height
-                    scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
+                    scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.d, obj.h));
                     rotation = quat.fromEulerAngles(Math.PI / 2, 0, 0);
                 }
                 script.planeSpawner.spawnPlaneOfType(type, {
@@ -237,7 +232,7 @@ function spawnDataReps(data) {
             }
 
             case "xz": {
-                scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                 script.planeSpawner.spawnPlaneOfType(type, {
                     position: position,
                     scale: scale,
@@ -251,10 +246,10 @@ function spawnDataReps(data) {
             case "zy":
             case "-zy": {
                 // plane origin is at the lower edge -> shift up by half the height
-                position.y += 0.5 * toWorldScale(obj.h);
+                position.y += 0.5 * global.scaleUtils.toWorldScale(obj.h);
 
                 // swap d and h, because the plane in Lens Studio has extensions in width & height
-                scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
+                scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.d, obj.h));
                 script.planeSpawner.spawnPlaneOfType(type, {
                     position: position,
                     scale: scale,
@@ -265,18 +260,17 @@ function spawnDataReps(data) {
 
             default: {
                 if (script.planeSpawner.flatLegendPattern.test(type)) {
-                    scale = toWorldScale(new vec3(obj.w, obj.h, obj.d));
+                    scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.h, obj.d));
                     script.planeSpawner.spawnPlaneOfType(type, {
                         position: position,
                         scale: scale,
                         textureName: obj.asset,
                     });
                 } else if (script.planeSpawner.uprightLegendPattern.test(type)) {
-                    // TODO: document this in the repository
                     // plane origin is at the lower edge -> shift up by half the height
-                    position.y += 0.5 * toWorldScale(obj.h);
+                    position.y += 0.5 * global.scaleUtils.toWorldScale(obj.h);
                     // swap d and h, because the plane in Lens Studio has extensions in width & height
-                    scale = toWorldScale(new vec3(obj.w, obj.d, obj.h));
+                    scale = global.scaleUtils.toWorldScale(new vec3(obj.w, obj.d, obj.h));
                     script.planeSpawner.spawnPlaneOfType(type, {
                         position: position,
                         scale: scale,
@@ -302,6 +296,7 @@ function onStart() {
         "plusSpawner",
         "quadSpawner",
         "arcSpawner",
+        "surfaceSpawner",
         "textSpawner",
     ]);
 

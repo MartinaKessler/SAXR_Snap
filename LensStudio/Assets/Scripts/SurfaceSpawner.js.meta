@@ -1,0 +1,49 @@
+- !<AssetImportMetadata/81a637fa-1538-4d21-befd-dfa86d3db16b>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> cbb04ceb-7b54-4018-bb09-838d9a85bb69
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> cbb04ceb-7b54-4018-bb09-838d9a85bb69
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> b818ab31-077d-449a-a24b-65745341f393
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/b818ab31-077d-449a-a24b-65745341f393>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ecd2faa8-aff4-4126-bf79-f5a2e335312b
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    material: false
+    remoteMediaLoader: false
+    sphereSpawner: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - remoteMediaLoader: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+      material: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      sphereSpawner: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}

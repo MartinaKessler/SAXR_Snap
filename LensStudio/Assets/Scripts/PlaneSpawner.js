@@ -79,18 +79,25 @@ const planeTextures = {
     // fruits
     // "xz+p.png": requireAsset("../Datasets/fruits/xz+p.png"),
 
-    // Tests/image
-    "USflag.png": requireAsset("../Datasets/Tests/image/USflag.png"),
+    // surface
+    "xy.png": requireAsset("../Datasets/surface/xy.png"),
+    "-xy.png": requireAsset("../Datasets/surface/-xy.png"),
+    "xz.png": requireAsset("../Datasets/surface/xz.png"),
+    "zy.png": requireAsset("../Datasets/surface/zy.png"),
+    "-zy.png": requireAsset("../Datasets/surface/-zy.png"),
 
-    // Tests/planes
-    "xy.png": requireAsset("../Datasets/Tests/planes/xy.png"),
-    "-xy.png": requireAsset("../Datasets/Tests/planes/-xy.png"),
-    "xz.png": requireAsset("../Datasets/Tests/planes/xz.png"),
-    "zy.png": requireAsset("../Datasets/Tests/planes/zy.png"),
-    "-zy.png": requireAsset("../Datasets/Tests/planes/-zy.png"),
+    // // Tests/image
+    // "USflag.png": requireAsset("../Datasets/Tests/image/USflag.png"),
 
-    // Tests/labels
-    "lc.png": requireAsset("../Datasets/Tests/legends/lc.png"),
+    // // Tests/planes
+    // "xy.png": requireAsset("../Datasets/Tests/planes/xy.png"),
+    // "-xy.png": requireAsset("../Datasets/Tests/planes/-xy.png"),
+    // "xz.png": requireAsset("../Datasets/Tests/planes/xz.png"),
+    // "zy.png": requireAsset("../Datasets/Tests/planes/zy.png"),
+    // "-zy.png": requireAsset("../Datasets/Tests/planes/-zy.png"),
+
+    // // Tests/labels
+    // "lc.png": requireAsset("../Datasets/Tests/legends/lc.png"),
 };
 
 // Rotation that maps the plane prefab (lying in XZ) onto each data plane type
