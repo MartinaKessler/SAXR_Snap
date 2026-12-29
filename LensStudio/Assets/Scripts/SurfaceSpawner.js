@@ -24,7 +24,7 @@ function getNumber(line) {
 /**
  * calls RemoteMediaLoader to load a .ply file passed in asset.fileName, then spawn the surface through a callback
  * @param   {Object}      options
- * @param   {string}      [options.fileName] name of the .ply file
+ * @param   {string}      options.fileName name of the .ply file
  */
 function spawnSurface(options) {
     script.remoteMediaLoader.loadTextFile(spawnSurfaceFromFile, options);

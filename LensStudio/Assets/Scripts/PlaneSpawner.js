@@ -194,8 +194,8 @@ function spawnPlane(options) {
     });
 }
 
-// Returns the local texture for options.textureName
-// With global.config.useUrl the texture is downloaded instead and the plane is spawned once it has loaded
+// With global.config.useUrl = false: the local texture defined by options.textureName is returned
+// With global.config.useUrl = true: the texture is downloaded and the plane is spawned through a callback after the texture is loaded
 function resolveTexture(options) {
     if (!options.textureName) return null;
 

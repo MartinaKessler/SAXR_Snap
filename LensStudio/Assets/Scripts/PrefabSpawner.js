@@ -22,9 +22,11 @@ function spawnPrefab(prefab, options) {
     const obj = prefab.instantiate(null);
 
     const t = obj.getTransform();
+
     if (options.position) {
         t.setWorldPosition(options.position);
     }
+
     if (options.scale !== undefined && options.scale !== null) {
         const scaleVec =
             typeof options.scale === "number"
@@ -32,7 +34,7 @@ function spawnPrefab(prefab, options) {
                 : options.scale;
         t.setWorldScale(scaleVec);
     }
-    // rotation (radians at runtime!):
+
     if (options.rotation !== undefined && options.rotation !== null) {
         t.setWorldRotation(options.rotation);
     }
